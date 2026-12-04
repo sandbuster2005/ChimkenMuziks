@@ -191,9 +191,15 @@ def _play( self ):
         self.next_song = None
         self.logger["song"].info("using preloaded")
         self.player.set_mrl( f"{self.appdirs.user_cache_dir}/preload" )# skip loading song
+        self.player.play()
+        self.player.stop()
+        self.player.set_mrl( f"{self.appdirs.user_cache_dir}/preload" )
 
     else:
         self.player.set_mrl( self.song.file )# load song
+        self.player.play()
+        self.player.stop()
+        self.player.set_mrl( self.song.file )
 
     self.song_saved = False  # tell backend is can save a play in the database
     self.bar = None # reset bar
