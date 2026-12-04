@@ -39,9 +39,9 @@ def init_main(self):
     vlc_arg= [
         "--audio-replay-gain-mode=track",
         "--audio-replay-gain-preamp=0",
+        "--audio-replay-gain-default=0"
         "--audio-replay-gain-peak-protection",
     ]
-
 
     self.sys_architecture = platform.machine()
     self.stay = True  # False pour quiter le lecteur
