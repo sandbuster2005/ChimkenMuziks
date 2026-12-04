@@ -36,14 +36,28 @@ def init_main(self):
     if self.exterior:
         self.separator += self.separator
 
+    vlc_arg= [
+        "--audio-replay-gain-mode=track",
+        "--audio-replay-gain-preamp=0",
+        "--audio-replay-gain-peak-protection",
+    ]
+
 
     self.sys_architecture = platform.machine()
     self.stay = True  # False pour quiter le lecteur
     self.pause = 0  # pour mettre en pause le lecteur+la barre
     self.bar = None   # la barre de progression du temps de la chanson
     self.search = False   # pour mettre en pause l afichhage le temps de finir une recherche
+
+
     os.environ["VLC_VERBOSE"] = str("-1") # retire les message de warning vlc cassant l affichage
-    self.player = vlc.MediaPlayer()  # lecteur
+    self.instance = vlc.Instance( *vlc_arg )
+
+    if self.instance is None:
+        raise RuntimeError(f"VLC failed to initialize with options: {vlc_arg}")
+    self.player = self.instance.media_player_new()  # lecteur
+
+
     self.played = []  # historique
     self.to_play = []
     self.timer = None
